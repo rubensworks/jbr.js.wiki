@@ -46,7 +46,6 @@ which will be the SPARQL endpoint our benchmark targets.
 
 Let's plug in a hook for the [LDF-based engine](https://www.npmjs.com/package/@jbr-hook/sparql-endpoint-ldf):
 ```bash
-cd 
 $ jbr set-hook hookSparqlEndpoint sparql-endpoint-ldf
 
 Handler 'sparql-endpoint-ldf' has been set for hook 'hookSparqlEndpoint' in experiment 'ldf-performance'
