@@ -61,7 +61,6 @@ As the output shows, this experiment requires another sub-hook, which is needed 
 
 For this, we can use the [Comunica](https://www.npmjs.com/package/@jbr-hook/sparql-endpoint-comunica) engine:
 ```bash
-cd 
 $ jbr set-hook hookSparqlEndpoint/hookSparqlEndpointLdfEngine sparql-endpoint-comunica
 
 Handler 'sparql-endpoint-comunica' has been set for hook 'hookSparqlEndpoint/hookSparqlEndpointLdfEngine' in experiment 'ldf-performance'
@@ -186,6 +185,10 @@ Aside from this file, all logs and stats (CPU, memory, I/O) is also available wi
 The `output/` will look as follows:
 ```
 output/
+  query-times.csv
+  stats-sparql-endpoint-comunica.csv
+  stats-sparql-endpoint-ldf-cache.csv
+  stats-sparql-endpoint-ldf-server.csv
   logs/
     sparql-endpoint-comunica.txt
     sparql-endpoint-ldf-cache.txt
@@ -193,10 +196,6 @@ output/
     watdiv-generation.txt
     watdiv-hdt-index.txt
     watdiv-hdt.txt
-  query-times.csv
-  stats-sparql-endpoint-comunica.csv
-  stats-sparql-endpoint-ldf-cache.csv
-  stats-sparql-endpoint-ldf-server.csv
 ```
 
 These files can be processed by any tool.
