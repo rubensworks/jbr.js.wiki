@@ -14,7 +14,7 @@ $ npm install -g jbr
 
 ## 1. Initialize
 
-Let's create an experiment for measuring the performance of Comunica over an LDF server (with NGINX cache) using the [WatDiv](https://www.npmjs.com/package/@jbr-experiment/watdiv) benchmark:
+Let's create an experiment for measuring the performance of **Comunica over an LDF server** (with NGINX cache) using the [**WatDiv**](https://www.npmjs.com/package/@jbr-experiment/watdiv) benchmark:
 ```bash
 $ jbr init watdiv ldf-performance
 
@@ -41,10 +41,10 @@ $ git commit -m "Initial commit"
 
 ## 2. Set hooks
 
-The init output showed that we still need to configure a handler for the `hookSparqlEndpoint`,
+The init output showed that we still need to **configure a handler for the `hookSparqlEndpoint` hook**,
 which will be the SPARQL endpoint our benchmark targets.
 
-Let's plug in a hook for the [LDF-based engine](https://www.npmjs.com/package/@jbr-hook/sparql-endpoint-ldf):
+Let's **plug in a hook** for the [LDF-based engine](https://www.npmjs.com/package/@jbr-hook/sparql-endpoint-ldf):
 ```bash
 $ jbr set-hook hookSparqlEndpoint sparql-endpoint-ldf
 
@@ -57,7 +57,7 @@ Initialize these hooks by calling 'jbr set-hook <hook> <handler>'
 ✨ Done in 2.80s
 ```
 
-As the output shows, this experiment requires another sub-hook, which is needed to execute SPARQL queries over the restricted Triple Pattern Fragments interface of the LDF server.
+As the output shows, **this hook requires another sub-hook**, which is needed to execute SPARQL queries over the restricted Triple Pattern Fragments interface of the LDF server.
 
 For this, we can use the [Comunica](https://www.npmjs.com/package/@jbr-hook/sparql-endpoint-comunica) engine:
 ```bash
@@ -126,8 +126,8 @@ For example, you can increase the WatDiv dataset size ten-fold by setting its va
 More fine-grained configurations can be altered by modifying the files within the `input/` directory.
 More information on the meaning of these configurations can be found within the README files of the respective experiment types and hook types.
 
-What we MUST still do is setup the connection of the Comunica engine with the LDF server.
-For this, we need to set the contents of `input/context-client.json` as follows:
+What we MUST still do is **setup the connection of the Comunica engine with the LDF server**.
+For this, we need to **set the contents of `input/context-client.json`** as follows:
 ```json
 {
   "sources": [ "http://cache/dataset" ]
@@ -138,7 +138,7 @@ This will make sure that all queries that Comunica receives make use of the (cac
 ## 4. Prepare
 
 Before we can actually run the experiment, we must first start the prepare phase, which will make sure that the experiment has been fully prepared.
-In this case, this will make sure that the WatDiv dataset is generated.
+In this case, this will **make sure that the WatDiv dataset and queries are generated**.
 
 ```bash
 $ jbr prepare
@@ -163,7 +163,7 @@ generated/
 
 ## 5. Run
 
-Once our experimental setup has been finalized, we can run the actual experiment as follows:
+Once our experimental setup has been finalized, we can **run the actual experiment** as follows:
 
 ```bash
 $ jbr run
@@ -179,7 +179,7 @@ Writing results to /Users/rtaelman/experiments/ldf-performance/output
 ✨ Done in 154.79s
 ```
 
-The most important output file is `output/query-times.csv`, which contains the execution time for each query.
+The **most important output file is `output/query-times.csv`**, which contains the execution time for each query.
 Aside from this file, all logs and stats (CPU, memory, I/O) is also available within the `output/` directory.
 
 The `output/` will look as follows:
