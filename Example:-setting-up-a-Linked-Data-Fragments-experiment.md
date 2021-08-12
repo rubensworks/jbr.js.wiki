@@ -14,7 +14,7 @@ $ npm install -g jbr
 
 ## 1. Initialize
 
-Let's create an experiment for measuring the performance of **Comunica over an LDF server** (with NGINX cache) using the [**WatDiv**](https://www.npmjs.com/package/@jbr-experiment/watdiv) benchmark:
+Let's create an experiment for measuring the performance of **[Comunica](https://github.com/comunica/comunica) over an [LDF server](https://github.com/LinkedDataFragments/Server.js/)** (with NGINX cache) using the [**WatDiv**](https://www.npmjs.com/package/@jbr-experiment/watdiv) benchmark:
 ```bash
 $ jbr init watdiv ldf-performance
 
