@@ -11,7 +11,7 @@ Our experiment will have two combinations:
 * LDF query execution with NGINX cache
 * LDF query execution without NGINX cache
 
-If you want to initialize a combinations-based experiment, you will need to initialize your experiment by passing the `-c` flag:
+If you want to initialize a combinations-based experiment, you will need to **initialize your experiment by passing the `-c` flag**:
 
 ```
 $ jbr init -c watdiv ldf-performance-combinations
@@ -60,7 +60,7 @@ Handler 'sparql-endpoint-comunica' has been set for hook 'hookSparqlEndpoint/hoo
 ## 3. Configure experiment combinations
 
 If you inspect the contents of your experiment directory, you will see that it does not contain a `jbr-experiment.json` file.
-Instead, it contains a `jbr-experiment.json.template` file, which is a parameterized file that is instantiated any number of times based on the factors that are defined in `jbr-combinations.json`.
+Instead, it contains a **`jbr-experiment.json.template`** file, which is a parameterized file that is instantiated any number of times based on the factors that are defined in **`jbr-combinations.json`**.
 
 Our goal is to define two experiment combinations: once where the Comunica engine targets the NGINX cache, and once where the Comunica engine avoids the cache and directly targets the LDF server.
 
@@ -81,7 +81,7 @@ Since we need two variants of this file, we need to copy this file so that we ha
 ```
 
 Next, we need to make sure that the `contextClient` entry of our `jbr-experiment.json.template` does not stay fixed on the static value `input/context-client.json`, but that it varies across `input/context-client-cache.json` and `input/context-client-nocache.json`.
-In order to do this, we define a new factor variable `contextClient`, which we can use as follows within our `jbr-experiment.json.template` file:
+In order to do this, we **define a new factor variable `contextClient`**, which we can use as follows within our `jbr-experiment.json.template` file:
 ```diff
 -      "contextClient": "input/context-client.json",
 +      "contextClient": "%FACTOR-contextClient%",
@@ -107,7 +107,7 @@ We can define the values of this variable in the `jbr-combinations.json` file as
 
 You can define any number of variables in this way, and jbr will automatically take care of deriving all possible combinations of these factor values.
 
-Once these changes have been made, you can generate the actual combinations by invoking the following command:
+Once these changes have been made, you can **generate the actual combinations** by invoking the following command:
 ```bash
 $ jbr generate-combinations
 
@@ -122,7 +122,7 @@ Any changes that you make to `jbr-experiment.json.template`, `jbr-combinations.j
 
 ## 4. Prepare
 
-Before we will prepare our experiment, we will set the `commonGenerated` value within `jbr-combinations.json` to `true`.
+Before we will prepare our experiment, we will set the **`commonGenerated` value within `jbr-combinations.json` to `true`**.
 This will make sure that the `generated/` directory is reused across all our combinations.
 We can this because our dataset and queries are identical across these combinations, and this saves us some processing time.
 
