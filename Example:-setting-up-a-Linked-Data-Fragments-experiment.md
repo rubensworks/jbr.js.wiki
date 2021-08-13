@@ -27,7 +27,7 @@ Initialize these hooks by calling 'jbr set-hook <hook> <handler>'
 ✨ Done in 11.98s
 ```
 
-When this is done, the `ldf-performance` directory will be created, so let's navigate to it:
+After executing this command, the `ldf-performance` directory will have been created, so let's navigate to it:
 ```bash
 $ cd ldf-performance
 ```
@@ -39,9 +39,11 @@ $ git add .
 $ git commit -m "Initial commit"
 ```
 
+Note that a `.gitignore` has been created for you, so it is safe to just add all files to the git repo.
+
 ## 2. Set hooks
 
-The init output showed that we still need to **configure a handler for the `hookSparqlEndpoint` hook**,
+The output of the init command told us that we still need to **configure a handler for the `hookSparqlEndpoint` hook**,
 which will be the SPARQL endpoint our benchmark targets.
 
 Let's **plug in a hook** for the [LDF-based engine](https://www.npmjs.com/package/@jbr-hook/sparql-endpoint-ldf):
@@ -57,7 +59,7 @@ Initialize these hooks by calling 'jbr set-hook <hook> <handler>'
 ✨ Done in 2.80s
 ```
 
-As the output shows, **this hook requires another sub-hook**, which is needed to execute SPARQL queries over the restricted Triple Pattern Fragments interface of the LDF server.
+As the output shows, **this hook requires another sub-hook**, which is needed to execute SPARQL queries over the Triple Pattern Fragments interface of the LDF server.
 
 For this, we can use the [Comunica](https://www.npmjs.com/package/@jbr-hook/sparql-endpoint-comunica) engine:
 ```bash
@@ -137,7 +139,7 @@ This will make sure that all queries that Comunica receives make use of the (cac
 
 ## 4. Prepare
 
-Before we can actually run the experiment, we must first start the prepare phase, which will make sure that the experiment has been fully prepared.
+Before we can actually run the experiment, we must first trigger the prepare phase, which will make sure that the experiment has been fully prepared.
 In this case, this will **make sure that the WatDiv dataset and queries are generated**.
 
 ```bash
