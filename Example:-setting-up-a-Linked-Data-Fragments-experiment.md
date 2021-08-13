@@ -201,4 +201,7 @@ output/
 ```
 
 These files can be processed by any tool.
-One possible tool to process these is [`psbr`](https://github.com/rubensworks/process-sparql-benchmark-results.js/), using which TikZ-based plots can be created using `psbr tex query output/`.
+
+One possible tool to process these is [`psbr`](https://github.com/rubensworks/process-sparql-benchmark-results.js/), using which TikZ-based plots can be created using `psbr tex query output/`, which will create output such as:
+
+![Example output](https://raw.githubusercontent.com/comunica/Experiments-HTTP/master/example_output/plot_queries_data.svg)
